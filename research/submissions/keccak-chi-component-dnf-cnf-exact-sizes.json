@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact DNF and CNF sizes of every Keccak chi component: 3, 5, 9, 9, 6, 7, 8 by mask pattern, both levels",
+  "claim": "KeccakChiDnf.result_with_ethlib_chi: for every nonzero mask b below 32 and each level v, the minimum cube cover of level v of the chi component f_b (parity of the masked output bits of one chi row) has exactly patternSize b cubes, attained by explicit cube lists, and no smaller cover exists. Level true is a DNF for f_b; level false gives a CNF by negating the cubes, so DNF and CNF sizes coincide. The exact size depends only on the mask pattern: weight 1 gives 3, cyclically adjacent weight 2 gives 5, separated weight 2 gives 9, consecutive weight 3 gives 9, the other weight 3 pattern gives 6, weight 4 gives 7, and the parity mask gives 8. Lower bounds are weighting certificates: integer input weights with total more than twice one less than the claimed size, every implicant cube carrying weight at most two; the parity mask is the only non-private-point case, with five weight-one and five weight-two points totalling fifteen, forcing eight cubes. The root statement also anchors the priced chi row to the pinned EthLib layer: for every EthLib.Cryptography.Hash.Keccak.State A and x y : Fin 5, z : Fin 64, the (x,y,z) bit of EthLib chi A over ZMod 2 equals A[x,y,z] + (1 + A[x+1,y,z]) * A[x+2,y,z].",
+  "novelty": "Checked 2026-12-15 by GitHub search in MuncleUscles/keccak-proving: disjunctive 0 hits, conjunctive 0 hits, implicant 1 hit (closed PR #1065, shared DNF terms for the five output bits), DNF 4 hits, CNF 7 hits. The neighbours price different objects: closed #1065 and closed #1350 price shared DNF/CNF pools serving all five output bits jointly (15 per row), open #1724 prices the inverse chi row shared pools (25 per row), and open #1005 prices a CNF over input and output variables defining the chi graph (26 clauses per row, width 4 necessary). None prices a single masked component f_b as a function of the row inputs, none covers masks of weight two or more, and none gives the pattern classification 3, 5, 9, 9, 6, 7, 8 or the equality of DNF and CNF sizes at every mask. The separated weight-two mask needing 9 cubes, more than the parity mask at 8, is the sharpest new point.",
+  "prior_art": [
+    {
+      "reference": "Closed PR #1065, Shared DNF terms for Keccak chi cost exactly fifteen per row (keccak-proving)",
+      "relationship": "Shared term pool for all five output bits jointly. This result prices each masked component separately, including weight two to five masks, and both levels, giving DNF and CNF sizes per component."
+    },
+    {
+      "reference": "Closed PR #1350, Keccak chi row shared-CNF exact frontier: fifteen clauses (keccak-proving)",
+      "relationship": "Shared clause pool for the five output bits. Here clauses come from negating cubes covering the false level of one component at a time, with exact sizes by mask pattern."
+    },
+    {
+      "reference": "Open PR #1724, Shared DNF and CNF of the inverse Keccak chi row both cost exactly 25 per row (keccak-proving)",
+      "relationship": "Inverse chi, shared pools. This result is forward chi components, unshared, all masks."
+    },
+    {
+      "reference": "Open PR #1005, Keccak chi layer CNF frontier: exactly 8,320 clauses and width 4 (keccak-proving)",
+      "relationship": "CNF over input and output variables defining the chi graph, no auxiliaries. This result is CNF formulas for component functions of the inputs alone."
+    },
+    {
+      "reference": "EthLib ethereum/EthLib commit 212d502f4cdecf59985e427a7c31e5a623be5416, EthLib.Cryptography.Hash.Keccak.State and chi (pinned Policy v7 stack)",
+      "relationship": "Pinned code anchored in the root theorem: the priced chi row is the EthLib chi layer bit formula."
+    }
+  ],
+  "research_direction": "Exact normal-form complexity of Keccak chi components by mask pattern",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Census 2026-12-15: research branch head 557fc369153190f37348821282da5eb3b37e81af, 528 merged, 590 open, 827 closed unmerged PRs by GitHub search, 453 submission slugs on the research branch. Duplicate searches for DNF, CNF, disjunctive, conjunctive, implicant, cube cover, chi component, normal form, clause and prime implicant, with neighbours distinguished in novelty. Exact sizes computed by set-cover DP over prime implicants and weighting certificates by LP, then formalized with explicit cube lists and finite certificate checks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-component-dnf-cnf-exact-sizes.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-component-dnf-cnf-exact-sizes.json --lean. Core proof without the EthLib anchor verified locally 2026-12-15: Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 in about 42 seconds, axioms propext, Classical.choice, Quot.sound. The EthLib anchor follows the merged keccak-chi-block-local-and-frontier pattern verbatim in structure and was not compiled locally because no EthLib or Mathlib oleans are present in this environment; the checker compile is the verification for the anchor. Independent Python validation of all 62 mask and level rows: pattern sizes, exact covers, weighting certificates."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5fC7D78CC3676325401eDf47044CB6fc0956a696",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the chi component normal-form target after duplicate scans, computed exact sizes and weighting certificates, and wrote and locally verified the Lean proof. AI-assisted, disclosed here."
+  },
+  "limitations": "One chi row, components as functions of the five row inputs, cube covers with no auxiliary variables and no sharing across components. Nothing is claimed about shared pools, inverse chi, graph CNF encodings, or multi-round composition. This is a normal-form frontier for the chi layer; it does not move the 24-round multiplicative-complexity lower bound directly."
+}
