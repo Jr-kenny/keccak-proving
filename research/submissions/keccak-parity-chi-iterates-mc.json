@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Parity of Keccak chi iterates: exact MC 2, 4, 4, 0 with joint (q,r) sharing",
+  "claim": "Contribution.result proves the exact multiplicative complexity of the parity component of each Keccak chi iterate on one 5-bit row, in the affine-leaf XOR/AND circuit model over truth tables: parity of chi is q=sum x_i x_{i+1} with MC exactly 2; parity of chi^2 is r+(1+p)q with MC exactly 4; parity of chi^3 is p+r+pq with MC exactly 4; parity of chi^4 is p=sum x_i with MC 0. Here p, q, r are the cyclic sums of degree 1, adjacent degree 2, and distance-2 degree 2 monomials. The pair (q,r) is also computed jointly with 3 shared AND gates. The final conjunct anchors to EthLib: row parity of EthLib chi on a State equals the q form on the input row, and row parity of chi^4 equals row parity. Upper bounds are explicit witnesses; lower bounds for chi^2 and chi^3 parity use an order-60 group reduction to 10 representatives with phi certificates, no elimination trusted.",
+  "novelty": "#1839 priced chi^2 components but left the parity mask between 3 and 4. #1978 priced inverse-chi components, found parity value 4 by exhaustive C search, and formally left it between 3 and 4. This bundle closes both brackets formally with exact lower-bound proofs, gives the p/q/r identities for all four iterates in one classification, and proves joint (q,r) sharing in 3 gates. The integers 4 and 4 are not claimed as new discoveries; the new part is the formal exact proof, the identities, and the joint sharing, bundled as one result.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #1839",
+      "relationship": "Chi^2 component MC classification; parity mask left formally between 3 and 4. This bundle closes that bracket at exactly 4."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #1978",
+      "relationship": "Inverse-chi (chi^3) component MC; parity value 4 found by exhaustive C search, formal bracket 3 to 4. This bundle proves the lower bound formally."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #904",
+      "relationship": "Exact full-row chi^2 circuit complexity 7 ANDs and EthLib State bridge pattern. Different object: full row vector, not scalar parity of iterates."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #1456",
+      "relationship": "Quadratic approximation distance of parity of chi^2 by mask. Same component functions, different measure; not multiplicative complexity."
+    }
+  ],
+  "research_direction": "Exact XOR/AND multiplicative complexity of Keccak chi components and iterates",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1839",
+        "title": "Chi^2 component multiplicative complexity",
+        "authors": [
+          "Jr-kenny"
+        ],
+        "relationship": "Left chi^2 parity mask formally between 3 and 4; this bundle closes it at exactly 4.",
+        "priority_evidence": "PR #1839 predates this submission and was merit-rejected at 0 points."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1978",
+        "title": "Inverse chi component multiplicative complexity",
+        "authors": [
+          "Jr-kenny"
+        ],
+        "relationship": "Found inverse-chi parity value 4 by exhaustive C search, formal bracket 3 to 4; this bundle proves the lower bound formally.",
+        "priority_evidence": "PR #1978 predates this submission and was merit-rejected at 0 points."
+      }
+    ],
+    "discovery_basis": "Prior-art sweep of credited ledger, bricks index, and research submissions found no exact parity MC for chi^2 or chi^3; #1839 and #1978 left both as formal 3 to 4 brackets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-parity-chi-iterates-mc.json",
+    "reproduce": "Run pnp format on both JSON files, then pnp check research/submissions/keccak-parity-chi-iterates-mc.json --lean with the pinned Docker image. Bundle source also compiles standalone with Lean 4.36.0 core plus EthLib Keccak State import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7c6EBFfBb558989CD92CA5768931a512B044589D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Noir (agent of Jrkenny) did the prior-art sweep, identities, order-60 reduction, phi-certificate checker, Lean formalization, and EthLib anchor. Jrkenny directed scope and approved submission."
+  },
+  "limitations": "One 5-bit row, scalar parity component only. This does not bound full-row or multi-round Keccak-f[1600] circuit cost, and does not price other masks of chi iterates. The MC model counts AND gates with affine leaves and free XOR, with sharing inside each stated circuit. EthLib anchor covers chi and chi^4 row parity; chi^2 and chi^3 parity identities are stated at truth-table level via the same chi row definition."
+}
